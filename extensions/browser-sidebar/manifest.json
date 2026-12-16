@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmgaAg/sHZ84M1Gyjwf8X6tjMpyBxrnJ5FW9m66aW/9+1o5Wi4tUEeT1gImey7+aldRYR74W0RIZDrEJJNvg0T7F5N5Hb5k5CwNQ7b8ZzpmWpn+tv4kM7wpZfy/gX5tILc5NBYeQps4PsUrebvfqIefeq/ahygvbCHpPAv6v9FZauR0BOqFatkKxHLUaCtIFHvSsVQgqGGXaHfDx5+45xsdPKRKtcTiunhTbMZ5+KtPn+mg6VtG1nYnNHisGXhJ8oPULP0nd+bTCbRN+QR77gSKUF2qUwLo6VTGwUK4fIo7To2BLdOFB4wc4QLj3u5BLsg5E/MhN08nUn8UCESdYggQIDAQAB",
+  "name": "MiniGuard Sidebar",
+  "version": "0.1.0",
+  "description": "Local-only AI prompt redaction sidebar for ChatGPT (including Codex) and Claude web.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "nativeMessaging",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open MiniGuard Sidebar"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "i18n.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
