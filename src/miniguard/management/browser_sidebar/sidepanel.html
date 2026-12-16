@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>MiniGuard 防误发侧栏</title>
+  <style>
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      padding: 12px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 180px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #sendBtn { background: #0f766e; color: #ffffff; }
+    #previewBtn { background: #e2e8f0; color: #0f172a; }
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .preview {
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <label for="languageSelect" id="languageLabel">界面语言</label>
+  <select id="languageSelect">
+    <option value="auto" id="autoLanguage">自动（浏览器语言）</option>
+    <option value="zh-CN">简体中文</option>
+    <option value="en">English</option>
+    <option value="ja">日本語</option>
+  </select>
+  <div id="languageStatus" class="status" role="status"></div>
+  <div id="contextBadge" class="badge">正在检测当前标签页...</div>
+  <textarea id="draftInput" placeholder="在此粘贴或输入内容（按 Enter 或点击下方按钮，在本机脱敏后再送入网页）"></textarea>
+  <div class="actions">
+    <button id="previewBtn" type="button">仅脱敏预览</button>
+    <button id="sendBtn" type="button">脱敏并发送</button>
+  </div>
+  <div id="statusBox" class="status"></div>
+  <pre id="previewBox" class="preview"></pre>
+  <div class="note" id="boundaryNote">
+    覆盖边界：仅保护经此侧栏提交的本次文本（含网页内 ChatGPT / Codex 任务提示词）；原文在本机引擎处理，不会先写入网页 DOM。云端 GitHub 仓库拉取、已有历史与直接在原框键入不在此路径保护内。
+  </div>
+  <script src="i18n.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
